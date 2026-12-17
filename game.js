@@ -28,7 +28,7 @@ function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.3, 700);
 const composer = new EffectComposer(renderer);
@@ -37,7 +37,7 @@ const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.floor(innerWidth / 
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 { // colour grade: richer saturation, gentle contrast, warm highlights / cool shadows, soft vignette
-  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.12 }, con: { value: 1.06 }, vig: { value: .07 } },
+  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.18 }, con: { value: 1.08 }, vig: { value: .07 } },
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'uniform sampler2D tDiffuse;uniform float sat,con,vig;varying vec2 vUv;void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;c+=vec3(.0)*smoothstep(.45,1.,l);c+=vec3(.0)*(1.-smoothstep(0.,.35,l));float d=distance(vUv,vec2(.5));c*=1.-vig*smoothstep(.45,.95,d);gl_FragColor=vec4(clamp(c,0.,1.),t.a);}' });
   composer.addPass(grade);
@@ -45,11 +45,11 @@ composer.addPass(new OutputPass());
 function resize() { renderer.setSize(innerWidth, innerHeight, false); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
-const hemi = new THREE.HemisphereLight(0xd6ecff, 0xd5c9b1, 0.92); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff6eb, 1.0); scene.add(sun); scene.add(sun.target);
+const hemi = new THREE.HemisphereLight(0xcfeaff, 0xe8d3a8, 1.05); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff2dd, 1.18); scene.add(sun); scene.add(sun.target);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.castShadow = true; sun.shadow.mapSize.set(matchMedia('(pointer:coarse)').matches ? 1024 : 2048, matchMedia('(pointer:coarse)').matches ? 1024 : 2048);
 { const sc = sun.shadow.camera; sc.left = -26; sc.right = 26; sc.top = 26; sc.bottom = -26; sc.near = 5; sc.far = 700; sun.shadow.bias = -.0008; sun.shadow.normalBias = .24; }
-scene.fog = new THREE.Fog(0xbfdcf2, 90, 420);
+scene.fog = new THREE.Fog(0xcfe6f5, 110, 460);
 
 { // image-based lighting: sky gradient -> PMREM so glossy/PBR models get real reflections and rim light
   const es = new THREE.Scene();
@@ -1243,10 +1243,10 @@ function driveUpdate(dt, inp) {
 /* ---------------- licensed local car radio ---------------- */
 const radio = { li: 0, failed: 0, want: false, vol: 60, mode: 'local' };
 const RADIO_LOCAL = [
-  { f: 'darbuka', t: 'دربكة' }, { f: 'arabian-princess', t: 'إيقاع شرقي' }, { f: 'desert', t: 'لحن الصحراء' },
-  { f: 'hyoshi', t: 'ليالي عربية' }, { f: 'shalibah', t: 'شاليبة' }, { f: 'caravan', t: 'القافلة' }, { f: 'synth', t: 'عربي إلكتروني' }
+  { f: 'darbuka', t: 'دربكة إماراتية 🎉' }, { f: 'shalibah', t: 'شاليبة الفرح' }, { f: 'arabian-princess', t: 'فرحة الخليج' },
+  { f: 'caravan', t: 'قافلة الفرح' }, { f: 'hyoshi', t: 'ليالي الإمارات' }, { f: 'desert', t: 'لحن الصحراء' }, { f: 'synth', t: 'إيقاع الخليج' }
 ];
-const radioAu = new Audio(); radioAu.preload = 'auto'; radioAu.setAttribute('playsinline', ''); radioAu.volume = .6;
+const radioAu = new Audio('./music/darbuka.mp3?v=94'); radioAu.preload = 'auto'; radioAu.setAttribute('playsinline', ''); radioAu.volume = .6;
 function radioResume() {
   if (!radio.want || muted) return;
   const p=radioAu.play(); if (p?.catch) p.catch(()=>{$('radioPlay').style.display='block';});
@@ -1257,7 +1257,7 @@ radioAu.addEventListener('error',()=>{if(radio.want && ++radio.failed<RADIO_LOCA
 function radioPlay(i){
   radio.li=(i+RADIO_LOCAL.length)%RADIO_LOCAL.length; const tr=RADIO_LOCAL[radio.li];
   $('radioTitle').textContent='🎵 '+tr.t;
-  radioAu.src='./music/'+tr.f+'.mp3?v=93'; radioAu.volume=radio.vol/100; radioResume();
+  radioAu.src='./music/'+tr.f+'.mp3?v=94'; radioAu.volume=radio.vol/100; radioAu.load(); radioResume(); radioAu.addEventListener('canplay',()=>radioResume(),{once:true});
 }
 function radioStart(){radio.want=true;radio.failed=0;$('radio').style.display='flex';radioPlay(radio.li);}
 function radioStop(){radio.want=false;$('radio').style.display='none';radioAu.pause();}

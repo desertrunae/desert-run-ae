@@ -167,7 +167,7 @@ function makeRobe(skel, bindMatrix, col, girl) {
   /* rounded shoulder surface joins the collar to the robe body so the top ring is not an open tube */
   const shoulderRows = [];
   for (let r = 0; r <= 4; r++) {
-    const t = r / 4, y = shY + .12 - t * .115, rad = .105 + t * .13, row = [];
+    const t = r / 4, y = shY + .07 - t * .065, rad = .105 + t * .13, row = [];
     for (let k = 0; k <= R; k++) {
       const a = k / R * Math.PI * 2;
       row.push(vert(Math.cos(a)*rad, y, Math.sin(a)*rad*.78, 'mixamorigSpine2', 1, 'mixamorigSpine1', 0, k/R*3.2, t*.45));
@@ -181,7 +181,7 @@ function makeRobe(skel, bindMatrix, col, girl) {
   /* short kandura collar: hides the donor model's modern neckline without covering the chin */
   const CR = 24, collarRows = [];
   for (let r = 0; r <= 3; r++) {
-    const t = r / 3, y = shY - .015 + t * .17, rad = .145 - t * .028, row = [];
+    const t = r / 3, y = shY - .03 + t * .09, rad = .145 - t * .028, row = [];
     for (let k = 0; k <= CR; k++) {
       const a = k / CR * Math.PI * 2;
       row.push(vert(Math.cos(a)*rad, y, Math.sin(a)*rad*.78, 'mixamorigSpine2', 1, 'mixamorigSpine1', 0, k/CR*1.2, t*.35));
