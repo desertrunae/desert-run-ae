@@ -22,6 +22,14 @@
 <meta name="twitter:description" content="العب مجاناً عبر الإمارات السبع: تراث وتحديات ولعب جماعي في المتصفح.">
 <meta name="twitter:image" content="https://desertrunae.github.io/desert-run-ae/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"درب الإمارات","alternateName":"Desert Run AE","url":"https://desertrunae.github.io/desert-run-ae/","image":"https://desertrunae.github.io/desert-run-ae/og-image.jpg","description":"لعبة إماراتية كاملة في المتصفح عبر الإمارات السبع وتراثها، مع تحديات ولعب جماعي.","inLanguage":["ar","en"],"genre":["Adventure"],"gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}</script>
+<link rel="preconnect" href="https://darb-api.ashraf-ismailco.workers.dev" crossorigin>
+<link rel="modulepreload" href="./game.js?v=protected1">
+<link rel="modulepreload" href="./hero.js?v=protected1">
+<link rel="modulepreload" href="./three.module.min.js">
+<link rel="modulepreload" href="./gltf.js">
+<link rel="modulepreload" href="./terrain-data.js?v=protected1">
+<link rel="modulepreload" href="./people.js?v=protected1">
+<link rel="preload" as="script" href="./i18n.js?v=protected1">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#e8b86a;font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;touch-action:none;overscroll-behavior:none;color:#4a2b10}
@@ -102,6 +110,12 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 .langToggle{display:flex;justify-content:center;gap:0;margin:0 auto 12px;width:fit-content;background:#f3dba4;border:2px solid #d6b27a;border-radius:999px;padding:3px;direction:ltr}
 .langToggle button{font-family:inherit;font-size:17px;font-weight:900;border:0;border-radius:999px;padding:8px 22px;cursor:pointer;background:transparent;color:#7a4a12;min-width:104px}
 .langToggle button.active{background:linear-gradient(#35b86b,#1e8f50);color:#fff;box-shadow:0 3px 0 #146a3a}
+#playBtn.loading{opacity:.85;cursor:wait;animation:playPulse 1s infinite}
+@keyframes playPulse{50%{transform:scale(1.03)}}
+#loadWrap{display:none;margin:10px auto 0;max-width:340px}
+#loadBar{height:12px;background:#ecd3a0;border-radius:8px;overflow:hidden}
+#loadFill{height:100%;width:8%;border-radius:8px;background:linear-gradient(90deg,#2ba35c,#7ad66f);transition:width .4s}
+#loadTxt{font-size:14px;font-weight:800;color:#7a4a12;margin-top:6px}
 </style>
 <style>@media (max-width:700px){#obj{display:none!important}#qp{top:calc(max(8px,env(safe-area-inset-top)) + 56px)!important;font-size:11px!important;max-width:58%!important;padding:3px 8px!important}#toast{top:calc(max(8px,env(safe-area-inset-top)) + 196px)!important;font-size:22px!important}#bang{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 216px)!important;left:32%!important}#mbanner{top:30%!important;max-width:88vw!important}#mbanner div:last-child{font-size:18px!important}#arrowWrap{top:calc(max(8px,env(safe-area-inset-top)) + 250px)!important;left:12px!important;transform:none!important}}</style>
 </head>
@@ -136,7 +150,7 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
     <h1>درب الإمارات</h1>
     <p class="sub">استكشف قرية الكثبان، اجمع اللآلئ، وجد الصقر الذهبي!</p>
     <div style="margin:6px 0"><button class="big gsel" id="gBoy">👦 راشد</button> <button class="big gsel" id="gGirl">👧 زينة</button></div>
-    <button class="big" id="playBtn">▶ العب الآن</button>
+    <button class="big loading" id="playBtn" aria-busy="true">⏳ جاري تجهيز اللعبة…</button><div id="loadWrap"><div id="loadBar"><div id="loadFill"></div></div><div id="loadTxt">لحظة واحدة… أول مرة تأخذ وقتاً أطول، وبعدها تدخل بسرعة ⚡</div></div>
     <br><button type="button" id="moreBtn" aria-expanded="false" aria-controls="moreWrap">المزيد ▾</button>
     <div id="moreWrap">
     <div style="margin:8px 0"><a href="https://darb-champs.pages.dev/" target="_blank" rel="noopener" style="display:inline-block;font-size:15px;font-weight:900;color:#3a2b10;background:linear-gradient(#f2c14e,#d9a83c);border:2px solid #b98d3f;border-radius:30px;padding:7px 20px;text-decoration:none;box-shadow:0 3px 0 #8a6a1d">🏆 تحدي أبطال درب الإمارات — تحدٍّ أسبوعي ولوحة أبطال</a></div>
@@ -215,6 +229,30 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 </div>
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
 !function(){var e=document.getElementById("moreBtn"),t=document.getElementById("moreWrap");function n(n){t.classList.toggle("open",n),e.setAttribute("aria-expanded",n?"true":"false"),e.textContent=n?"أقل ▴":"المزيد ▾"}e.addEventListener("click",function(){n(!t.classList.contains("open"))}),window.__openMore=function(){n(!0)},document.addEventListener("DOMContentLoaded",function(){var e="en"===window.LANG?"en":"ar",t=document.getElementById("langAr"),n=document.getElementById("langEn");function a(t){if(t!==e)if(window.setLang)window.setLang(t);else{try{localStorage.setItem("lang",t)}catch(e){}location.reload()}}t.classList.toggle("active","ar"===e),n.classList.toggle("active","en"===e),t.setAttribute("aria-pressed","ar"===e),n.setAttribute("aria-pressed","en"===e),t.addEventListener("click",function(e){e.stopPropagation(),a("ar")}),n.addEventListener("click",function(e){e.stopPropagation(),a("en")})})}();
+</script>
+<script>/* Play loading guard: one click is enough */
+(function(){
+var btn=document.getElementById("playBtn"),wrap=document.getElementById("loadWrap"),fill=document.getElementById("loadFill"),txt=document.getElementById("loadTxt");
+var ready=false,pending=false,t0=Date.now(),orig="▶ العب الآن";
+wrap.style.display="block";
+var iv=setInterval(function(){
+ var sec=(Date.now()-t0)/1000;
+ fill.style.width=Math.min(92,8+sec*7)+"%";
+ if(sec>6)txt.textContent="ما زلنا نجهّز عالم الإمارات… لا تضغط مرة ثانية، سنبدأ تلقائياً 🏜️";
+ if(window.__g){ready=true;clearInterval(iv);fill.style.width="100%";
+  btn=document.getElementById("playBtn")||btn;
+  btn.classList.remove("loading");btn.removeAttribute("aria-busy");
+  if(!pending){btn.textContent=orig;txt.textContent="جاهز! اضغط العب الآن ▶";setTimeout(function(){wrap.style.display="none"},2500);}
+  else{txt.textContent="جاهز! نبدأ الآن… 🚀";setTimeout(function(){wrap.style.display="none";btn.click();},150);}
+ }
+},300);
+btn.addEventListener("click",function(e){
+ if(ready)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(!pending){pending=true;btn.textContent="⏳ لحظة… سنبدأ تلقائياً";txt.textContent="تمام! ضغطة واحدة تكفي — نجهّز اللعبة ونبدأ بك تلقائياً 🚀";}
+},true);
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
+})();
 </script>
 <script src="./i18n.js?v=protected1"></script>
 <script type="module" src="./game.js?v=protected1"></script>
