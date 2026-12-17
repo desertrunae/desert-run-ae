@@ -2,7 +2,7 @@ name: Unzip game
 on:
   push:
     paths:
-      - 'desert-run-ae-backup.zip'
+      - 'desert-run-ae-backup.zip.partab'
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,9 +14,10 @@ jobs:
       - name: Extract ZIP to repo root
         run: |
           set -e
-          unzip -o desert-run-ae-backup.zip -x '__MACOSX/*' '.DS_Store' '*/.DS_Store' '.git/*' -d /tmp/game
+          cat desert-run-ae-backup.zip.partaa desert-run-ae-backup.zip.partab > /tmp/desert-run-ae-backup.zip
+          unzip -o /tmp/desert-run-ae-backup.zip -x '__MACOSX/*' '.DS_Store' '*/.DS_Store' '.git/*' -d /tmp/game
           cp -a /tmp/game/. .
-          rm -rf __MACOSX .github/workflows/unzip.yml desert-run-ae-backup.zip
+          rm -rf __MACOSX .github/workflows/unzip.yml desert-run-ae-backup.zip.partaa desert-run-ae-backup.zip.partab desert-run-ae-backup.zip
           test -f index.html
           test -f admin.html
           git config user.name "github-actions[bot]"
