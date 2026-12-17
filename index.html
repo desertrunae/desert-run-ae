@@ -213,28 +213,13 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
     <p class="tip">الرمز أحرف وأرقام فقط، ولا يوجد دردشة حرة في اللعبة.</p>
   </div>
 </div>
-<script>
-(function(){var b=document.getElementById('moreBtn'),w=document.getElementById('moreWrap');
-function set(open){w.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'أقل ▴':'المزيد ▾';}
-b.addEventListener('click',function(){set(!w.classList.contains('open'));});
-window.__openMore=function(){set(true);};
-document.addEventListener('DOMContentLoaded',function(){var cur=window.LANG==='en'?'en':'ar';
-var ar=document.getElementById('langAr'),en=document.getElementById('langEn');
-ar.classList.toggle('active',cur==='ar');en.classList.toggle('active',cur==='en');
-ar.setAttribute('aria-pressed',cur==='ar');en.setAttribute('aria-pressed',cur==='en');
-function go(l){if(l!==cur){if(window.setLang)window.setLang(l);else{try{localStorage.setItem('lang',l)}catch(e){}location.reload();}}}
-ar.addEventListener('click',function(e){e.stopPropagation();go('ar')});
-en.addEventListener('click',function(e){e.stopPropagation();go('en')});});})();
+<script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
+!function(){var e=document.getElementById("moreBtn"),t=document.getElementById("moreWrap");function n(n){t.classList.toggle("open",n),e.setAttribute("aria-expanded",n?"true":"false"),e.textContent=n?"أقل ▴":"المزيد ▾"}e.addEventListener("click",function(){n(!t.classList.contains("open"))}),window.__openMore=function(){n(!0)},document.addEventListener("DOMContentLoaded",function(){var e="en"===window.LANG?"en":"ar",t=document.getElementById("langAr"),n=document.getElementById("langEn");function a(t){if(t!==e)if(window.setLang)window.setLang(t);else{try{localStorage.setItem("lang",t)}catch(e){}location.reload()}}t.classList.toggle("active","ar"===e),n.classList.toggle("active","en"===e),t.setAttribute("aria-pressed","ar"===e),n.setAttribute("aria-pressed","en"===e),t.addEventListener("click",function(e){e.stopPropagation(),a("ar")}),n.addEventListener("click",function(e){e.stopPropagation(),a("en")})})}();
 </script>
-<script src="./i18n.js?v=98"></script>
-<script type="module" src="./game.js?v=670e7a34154b"></script>
-<script>
-(function(){var V=78;
-fetch('./version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-if(d.v!==V){var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl';
-b.innerHTML='يوجد إصدار جديد (v'+d.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>';
-document.body.appendChild(b);}}).catch(function(){});
-})();
+<script src="./i18n.js?v=protected1"></script>
+<script type="module" src="./game.js?v=protected1"></script>
+<script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
+fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(78!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
 </script>
 </body>
 </html>

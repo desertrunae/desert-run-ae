@@ -1,21 +1,2 @@
-/* Animated city people: Mixamo characters (Adobe, free) + idle/walk/run clips. */
-import * as THREE from './three.module.min.js';
-import { cloneSkinned, retargetHipHeight, loadMarketCast } from './hero.js?v=a2331e8f5865';
-
-export const loadPeople = loadMarketCast;
-
-export function makePerson(P_, gender) {
-  const src = gender === 'female' ? P_.female : P_.male;
-  const inner = cloneSkinned(src);
-  inner.traverse(n => { if (n.name) n.name = n.name.replace(/^mixamorig\d*:?/, 'mixamorig'); });
-  const root = new THREE.Group(); root.add(inner);
-  inner.updateMatrixWorld(true);
-  const bb = new THREE.Box3().setFromObject(inner);
-  const H = bb.max.y - bb.min.y || 1.8, sc = (gender === 'female' ? 1.68 : 1.8) / H;
-  inner.scale.multiplyScalar(sc); inner.position.y -= bb.min.y * sc;
-  inner.traverse(m => { if (m.isMesh || m.isSkinnedMesh) { m.castShadow = true; m.frustumCulled = false; if (m.material) { m.material = m.material.clone(); m.material.roughness = .75; m.material.metalness = 0; const mn = (m.material.name || '').toLowerCase(); if (gender !== 'female') { if (mn.includes('top') || mn.includes('bottom')) { m.material.map = null; m.material.color.set(0xfffdf7); } else if (mn.includes('shoe')) { m.material.map = null; m.material.color.set(0x6b4a2a); } } } } });
-  const mixer = new THREE.AnimationMixer(inner);
-  const acts = {}; const hipBind=inner.getObjectByName('mixamorigHips')?.position.clone();
-  const play = (n, ts = 1) => { const c = P_.clips[n]; if (!c) return; const a = acts[n] || (acts[n] = mixer.clipAction(retargetHipHeight(c,hipBind))); a.setLoop(THREE.LoopRepeat, Infinity); a.timeScale = ts; a.play(); };
-  return { root, mixer, play, update: dt => mixer.update(dt) };
-}
+/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
+import*as e from"./three.module.min.js";import{cloneSkinned as a,retargetHipHeight as t,loadMarketCast as o}from"./hero.js?v=protected1";export const loadPeople=o;export function makePerson(o,m){const i="female"===m?o.female:o.male,r=a(i);r.traverse(e=>{e.name&&(e.name=e.name.replace(/^mixamorig\d*:?/,"mixamorig"))});const l=new e.Group;l.add(r),r.updateMatrixWorld(!0);const n=(new e.Box3).setFromObject(r),s=n.max.y-n.min.y||1.8,c=("female"===m?1.68:1.8)/s;r.scale.multiplyScalar(c),r.position.y-=n.min.y*c,r.traverse(e=>{if((e.isMesh||e.isSkinnedMesh)&&(e.castShadow=!0,e.frustumCulled=!1,e.material)){e.material=e.material.clone(),e.material.roughness=.75,e.material.metalness=0;const a=(e.material.name||"").toLowerCase();"female"!==m&&(a.includes("top")||a.includes("bottom")?(e.material.map=null,e.material.color.set(16776695)):a.includes("shoe")&&(e.material.map=null,e.material.color.set(7031338)))}});const p=new e.AnimationMixer(r),u={},d=r.getObjectByName("mixamorigHips")?.position.clone();return{root:l,mixer:p,play:(a,m=1)=>{const i=o.clips[a];if(!i)return;const r=u[a]||(u[a]=p.clipAction(t(i,d)));r.setLoop(e.LoopRepeat,1/0),r.timeScale=m,r.play()},update:e=>p.update(e)}}
