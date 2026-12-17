@@ -3261,15 +3261,16 @@ async function playClick() {
   if (acct.ok) { begin(); return; }
   const err = $('acErr'); err.textContent = '';
   const name = $('acName').value.trim(), phone = $('acPhone').value.trim();
-  if (name.length < 2) { err.textContent = 'اكتب اسمك'; return; }
-  if (!/^\+?[\d\s\-()]{7,18}$/.test(phone)) { err.textContent = 'رقم الهاتف غير صحيح'; return; }
-  if (!$('acOk').checked) { err.textContent = 'يجب الموافقة على إشعار الخصوصية'; return; }
+  const needForm = msg => { err.textContent = msg; if (window.__openMore) window.__openMore(); $('acForm').scrollIntoView({ block: 'center' }); };
+  if (name.length < 2) { needForm('اكتب اسمك'); return; }
+  if (!/^\+?[\d\s\-()]{7,18}$/.test(phone)) { needForm('رقم الهاتف غير صحيح'); return; }
+  if (!$('acOk').checked) { needForm('يجب الموافقة على إشعار الخصوصية'); return; }
   if (!userMuted) { chooseGameAudioSession(true); iosUnlock(); ensureAudio(); }
   $('playBtn').disabled = true; const j = await acctLogin(name, phone.replace(/[^\d+]/g, '')).catch(() => ({ _status: 0 }));
   $('playBtn').disabled = false;
   if (j.token) { begin(); return; }
   if (muted) { chooseGameAudioSession(); silentEl?.pause(); }
-  err.textContent = j.error === 'mismatch' ? 'هذا الرقم مسجّل باسم آخر' : j._status === 0 ? 'تعذّر الاتصال، حاول مرة ثانية' : 'تحقق من البيانات';
+  if (window.__openMore) window.__openMore(); err.textContent = j.error === 'mismatch' ? 'هذا الرقم مسجّل باسم آخر' : j._status === 0 ? 'تعذّر الاتصال، حاول مرة ثانية' : 'تحقق من البيانات';
 }
 { const b = $('playBtn'); const nb = b.cloneNode(true); b.parentNode.replaceChild(nb, b); nb.addEventListener('click', playClick); }
 for (const [id, k] of [['photoBtn', 'photo'], ['huntBtn', 'hunt'], ['shootBtn', 'archery'], ['carBtn', 'enter_car'], ['camelBtn', 'ride_animal'], ['fishBtn', 'fishing'], ['menuBtn', 'menu']]) { const e = $(id); if (e) e.addEventListener('pointerdown', () => acct.act(k)); }
@@ -3279,7 +3280,7 @@ acctSilent();
   gb.textContent = 'العب كضيف (بدون رقم وبدون حفظ التقدم)';
   gb.style.cssText = 'display:block;margin:10px auto 0;background:none;border:2px solid #c9a46a;color:#6b4318;border-radius:22px;padding:8px 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer';
   gb.addEventListener('click', () => { if (acct.ok) { begin(); return; } begin(); });
-  pb.parentNode.insertBefore(gb, pb.nextSibling);
+  const mw = $('moreWrap'); if (mw) mw.insertBefore(gb, mw.firstChild); else pb.parentNode.insertBefore(gb, pb.nextSibling);
 }
 /* ---- ads: non-blocking banner or interstitial at natural pauses ---- */
 const adBox = document.createElement('div'); adBox.id = 'adBox';
