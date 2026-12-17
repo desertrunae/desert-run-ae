@@ -1,0 +1,28 @@
+name: Unzip game update
+on:
+  push:
+    paths:
+      - 'desert-run-ae-backup.zip.partac'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract corrected ZIP to repo root
+        run: |
+          set -e
+          cat desert-run-ae-backup.zip.partaa desert-run-ae-backup.zip.partab desert-run-ae-backup.zip.partac > /tmp/desert-run-ae-backup.zip
+          unzip -o /tmp/desert-run-ae-backup.zip -x '__MACOSX/*' '.DS_Store' '*/.DS_Store' '.git/*' -d /tmp/game
+          test -f /tmp/game/index.html
+          test -f /tmp/game/admin.html
+          rsync -a --delete --exclude '.git' /tmp/game/ ./
+          test -f index.html
+          test -f admin.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Update Desert Run AE game files (corrected)"
+          git push
