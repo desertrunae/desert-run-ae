@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<meta name="theme-color" content="#e9a23b">
+<title>درب الإمارات</title>
+<meta name="description" content="درب الإمارات: لعبة مغامرات في صحراء الإمارات">
+<meta property="og:title" content="درب الإمارات">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#e8b86a;font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;touch-action:none;overscroll-behavior:none;color:#4a2b10}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;inset:0;pointer-events:none;display:none}
+.pill{background:rgba(255,248,232,.88);border-radius:20px;padding:5px 12px;font-weight:800;font-size:17px;box-shadow:0 3px 0 rgba(110,60,15,.28);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#top{position:absolute;top:max(8px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+@media (max-width:700px){#top{flex-wrap:wrap;row-gap:6px}#top>div:last-child{order:2;margin-inline-start:auto}#pearls{order:1}#obj{order:3;flex:1 1 100%;max-width:none;margin:0 0 0 62px;font-size:13px;padding:4px 10px}#top .pill{font-size:15px;padding:4px 10px}}
+#obj{flex:1;max-width:60%;text-align:center;white-space:normal;line-height:1.35;font-size:15px}
+#obj b{color:#c2571a}
+#bar{height:7px;background:#ecd3a0;border-radius:5px;margin-top:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ba35c,#7ad66f);transition:width .3s}
+#mute{pointer-events:auto;cursor:pointer;font-size:19px}
+#arrowWrap{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 190px);left:16px;transform:none;text-align:center;font-size:13px;font-weight:800}
+#arrow{display:inline-block;font-size:30px;line-height:1;color:#fff;text-shadow:0 2px 0 #b5651d,0 0 8px #ffd25a;transition:transform .1s}
+#dist{display:block;background:rgba(255,248,232,.85);border-radius:12px;padding:1px 8px;margin-top:2px}
+#toast{position:absolute;top:22%;left:0;right:0;padding:0 14px;text-align:center;font-size:26px;font-weight:900;color:#fff;text-shadow:0 3px 0 #b5651d,0 0 14px rgba(255,200,80,.95);opacity:0;transform:scale(.6);transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:scale(1)}
+.btn{position:absolute;pointer-events:auto;border:0;border-radius:50%;font-family:inherit;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+#jump{right:22px;bottom:calc(32px + env(safe-area-inset-bottom));width:86px;height:86px;font-size:20px;background:linear-gradient(#35b86b,#1e8f50)}
+#jump:active{transform:translateY(4px)}
+#shopBtn{left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));border-radius:30px;padding:12px 22px;font-size:20px;background:linear-gradient(#f0932b,#c2571a);display:none}
+#navBtn{left:16px;top:calc(max(8px,env(safe-area-inset-top)) + 52px);width:46px;height:46px;font-size:24px;background:rgba(255,255,255,.85);color:#000;padding:0}
+#navPanel .card{max-height:88vh;overflow:auto}
+#fishBtn{left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));border-radius:30px;padding:12px 22px;font-size:20px;background:linear-gradient(#2a8fd0,#1a5f9a);display:none}
+#bang{position:absolute;left:50%;top:38%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#fff;background:#d9342a;padding:10px 22px;border-radius:20px;display:none;animation:pp .35s infinite alternate;pointer-events:none}@keyframes pp{to{transform:translateX(-50%) scale(1.15)}}
+#shootBtn{right:92px;bottom:calc(172px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:28px;background:linear-gradient(#d65a3a,#8f2a14)}
+#huntBtn{right:22px;bottom:calc(206px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:28px;background:linear-gradient(#c98a2b,#8a5a10)}
+#photoBtn{right:22px;bottom:calc(136px + env(safe-area-inset-bottom));width:60px;height:60px;font-size:28px;background:linear-gradient(#8e5be0,#5b30b0)}
+#camelBtn{left:16px;bottom:calc(100px + env(safe-area-inset-bottom));border-radius:30px;padding:12px 18px;font-size:19px;background:linear-gradient(#c98a3a,#9a6420);display:none}
+#carBtn,#exitBtn{left:16px;bottom:calc(36px + env(safe-area-inset-bottom));border-radius:30px;padding:12px 18px;font-size:19px;background:linear-gradient(#3b8fe0,#1f5fb0);display:none}
+#exitBtn{background:linear-gradient(#e0533b,#b0301f)}
+#spd{position:absolute;left:50%;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);font-size:17px;font-weight:900;color:#fff;background:rgba(20,40,60,.62);border-radius:12px;padding:3px 12px;display:none;pointer-events:none;z-index:5;white-space:nowrap}
+#qp{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 52px);left:50%;transform:translateX(-50%);font-size:12.5px;max-width:74%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,248,225,.88);padding:3px 10px}
+#obj{display:none!important}
+#talkBtn{left:50%;transform:translateX(-50%);bottom:calc(34px + env(safe-area-inset-bottom));border-radius:30px;padding:12px 22px;font-size:20px;background:linear-gradient(#2fa66a,#1a7a48);display:none}
+#dlg{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;z-index:30;background:rgba(0,0,0,.12);padding:10px}
+#dlg.hidden{display:none}
+#dlg .box{background:linear-gradient(#fff6dd,#f3dba4);border:4px solid #8a5a1c;border-radius:22px;padding:14px 16px;max-width:340px;width:62vw;margin-bottom:max(130px,calc(130px + env(safe-area-inset-bottom)));text-align:center;box-shadow:0 8px 0 rgba(90,50,10,.5)}
+#dlg .who{font-weight:900;font-size:20px;color:#8a3a0c;margin-bottom:6px}
+#dlg .tx{font-size:18px;line-height:1.55;margin-bottom:10px;color:#3a2410;font-weight:700}
+#chatBtn{left:14px;top:118px;bottom:auto;border-radius:50%;width:56px;height:56px;padding:0;font-size:26px;background:linear-gradient(#3a8fd9,#1f5fa8)}
+#mpc{position:absolute;top:calc(max(8px,env(safe-area-inset-top)) + 48px);right:8px;font-size:13px}
+#phr{position:fixed;left:auto;right:8px;bottom:calc(150px + env(safe-area-inset-bottom));width:min(300px,60vw);display:grid;grid-template-columns:repeat(2,1fr);gap:6px;z-index:25;max-width:420px;margin:0}
+#phr.hidden{display:none}
+#phr button{font:inherit;font-weight:800;font-size:16px;padding:9px 6px;border-radius:14px;border:3px solid #8a5a1c;background:#fff6dd;color:#3a2410}
+.gsel{font-size:20px;padding:8px 22px;background:linear-gradient(#8a8a8a,#5a5a5a);box-shadow:0 5px 0 #333;margin:0 4px}.gsel.sel{background:linear-gradient(#2fa66a,#1a7a48);box-shadow:0 5px 0 #0f5030}
+canvas#c{filter:saturate(1.08) contrast(1.01)}
+#stick{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.7);display:none}
+#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 40%,rgba(255,236,190,.35),rgba(110,45,10,.6))}
+.screen.hidden{display:none}
+.card{background:rgba(255,248,230,.97);border-radius:28px;padding:20px 22px;max-width:400px;width:100%;box-shadow:0 8px 0 rgba(110,60,15,.35),0 20px 40px rgba(0,0,0,.3);text-align:center;animation:pop .45s ease-out;max-height:94vh;overflow:auto}
+@keyframes pop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+h1{margin:0;font-size:40px;color:#c2571a;text-shadow:0 2px 0 #ffd88a;line-height:1.2}
+h2{margin:0 0 8px;color:#c2571a}
+.sub{margin:6px 0 12px;font-size:17px;font-weight:700}
+.how{display:flex;gap:6px;margin:10px 0;font-size:13px;font-weight:700}
+.how div{flex:1;background:#fde7b8;border-radius:14px;padding:8px 4px}
+.how b{display:block;font-size:24px}
+.tip{font-size:13px;color:#7a5028;margin:8px 0}
+button.big{font-family:inherit;font-size:24px;font-weight:900;color:#fff;background:linear-gradient(#35b86b,#1e8f50);border:0;border-radius:40px;padding:11px 34px;box-shadow:0 6px 0 #146a3a;cursor:pointer}
+button.big:active{transform:translateY(4px);box-shadow:0 2px 0 #146a3a}
+button.snd{background:linear-gradient(#3b8fe0,#1f5fb0);box-shadow:0 6px 0 #164a8a;animation:pulse 1.4s infinite;font-size:20px}
+@keyframes pulse{50%{transform:scale(1.06)}}
+button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-radius:18px;padding:7px 14px;cursor:pointer;color:#fff;background:#c2571a;box-shadow:0 3px 0 #8a3a0c}
+.cat{margin:10px 0 4px;font-weight:900;text-align:right;color:#8a3a0c}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.it{background:#fde7b8;border-radius:14px;padding:8px 4px;font-size:13px;font-weight:800;cursor:pointer;border:3px solid transparent}
+.it.eq{border-color:#2ba35c;background:#d9f2dc}
+.it.lock{opacity:.9}
+.sw{display:block;width:34px;height:34px;border-radius:50%;margin:0 auto 4px;border:2px solid rgba(0,0,0,.25)}
+</style>
+<style>@media (max-width:700px){#obj{display:none!important}#qp{top:calc(max(8px,env(safe-area-inset-top)) + 56px)!important;font-size:11px!important;max-width:58%!important;padding:3px 8px!important}#toast{top:calc(max(8px,env(safe-area-inset-top)) + 196px)!important;font-size:22px!important}#bang{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 216px)!important;left:32%!important}#mbanner{top:30%!important;max-width:88vw!important}#mbanner div:last-child{font-size:18px!important}#arrowWrap{top:calc(max(8px,env(safe-area-inset-top)) + 250px)!important;left:12px!important;transform:none!important}}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="grade" style="position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(30,10,0,.38) 100%),linear-gradient(rgba(255,190,110,.025),rgba(255,150,80,.018))"></div>
+<div id="hud">
+  <div id="top">
+    <div class="pill" id="pearls">🦪 <span id="pc">٠</span></div>
+    <div class="pill" id="obj"><div id="objt"></div><div id="bar"><i id="barf"></i></div></div>
+    <div style="display:flex;gap:6px"><div class="pill" id="menuBtn" style="pointer-events:auto;cursor:pointer">☰ القائمة</div><div class="pill" id="mute">🔇</div></div>
+  </div>
+  <div class="pill" id="shopHud" style="position:fixed;right:10px;top:calc(62px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;z-index:12;background:linear-gradient(#f0932b,#c2571a);color:#fff;font-weight:700">🛒 الدكان</div>
+  <div class="pill" id="raceBtn" style="display:none;position:fixed;right:10px;top:calc(100px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;z-index:12;background:linear-gradient(#e0483a,#a32418);color:#fff;font-weight:700">🏁 تحدي</div>
+  <div class="pill" id="voiceBtn" style="display:none;position:fixed;right:10px;top:calc(138px + env(safe-area-inset-top));pointer-events:auto;cursor:pointer;z-index:12;color:#fff;font-weight:700;background:linear-gradient(#777,#444)">🔇 الميك مقفل</div>
+  <div class="pill" id="raceInfo" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(128px + env(safe-area-inset-top));z-index:12;background:#1f7a3a;color:#fff;font-weight:700">🏁</div>
+  <div id="raceAsk" style="display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top));z-index:40;background:rgba(24,18,10,.92);color:#fff;border-radius:16px;padding:12px 16px;text-align:center;direction:rtl;pointer-events:auto"><div id="raceAskT" style="margin-bottom:8px">🏁</div><button id="raceYes" style="background:#2c9a4a;border:0;border-radius:10px;color:#fff;font-size:16px;padding:8px 18px;margin:0 4px">قبول ✅</button><button id="raceNo" style="background:#8a2a2a;border:0;border-radius:10px;color:#fff;font-size:16px;padding:8px 18px;margin:0 4px">رفض</button></div>
+  <div id="arrowWrap" style="display:none"><span id="arrow">➤</span><span id="dist"></span></div>
+  <div id="toast"></div>
+  <div id="spd"></div>
+  <div id="ver" style="position:fixed;left:8px;bottom:6px;font-size:11px;color:#fff;opacity:.65;text-shadow:0 1px 2px #000;direction:ltr">v116</div>
+  <div id="stick"><div id="knob"></div></div>
+  <button class="btn" id="jump">قفز</button>
+  <button class="btn" id="carBtn">🚙 اركب</button>
+  <button class="btn" id="exitBtn">🚪 نزول</button>
+  <button class="btn" id="shopBtn">🛖 الدكان</button>
+</div>
+
+<div class="screen" id="start">
+  <div class="card">
+    <h1>درب الإمارات</h1>
+    <p class="sub">استكشف قرية الكثبان، اجمع اللآلئ، وجد الصقر الذهبي!</p>
+<div style="margin:8px 0"><a href="https://darb-champs.pages.dev/" target="_blank" rel="noopener" style="display:inline-block;font-size:15px;font-weight:900;color:#3a2b10;background:linear-gradient(#f2c14e,#d9a83c);border:2px solid #b98d3f;border-radius:30px;padding:7px 20px;text-decoration:none;box-shadow:0 3px 0 #8a6a1d">🏆 تحدي أبطال درب الإمارات — تحدٍّ أسبوعي ولوحة أبطال</a></div>
+<div id="supWrap" style="margin-top:10px"><a id="supBtn" href="https://pay.ziina.com/aicomp101/tWmoIXJxZ?source=app" target="_blank" rel="noopener" style="display:inline-block;font-size:15px;font-weight:700;color:#7a4a12;background:linear-gradient(#ffe9b8,#f5cf7e);border:2px solid #d6b27a;border-radius:30px;padding:6px 18px;text-decoration:none;box-shadow:0 3px 0 #b98d3f">💛 ادعم المطور</a><div style="font-size:11.5px;opacity:.6;margin-top:4px">لعبة مجانية — دعمك يساعدنا نطوّرها أكثر · Free game — your support keeps it growing</div></div>
+    <div class="how">
+      <div><b>🕹️</b>حرّك بالعصا<br>(يسار الشاشة)</div>
+      <div><b>👆</b>اسحب يمين الشاشة<br>لتدوير الكاميرا</div>
+      <div><b>⬆️</b>زر القفز</div>
+    </div>
+    <div class="how">
+      <div><b>🦪</b>لآلئ<br>للشراء من الدكان</div>
+      <div><b>🦅</b>صقر<br>سرعة مؤقتة</div>
+      <div><b>🚙</b>شاهد الهجولة<br>قرب الخيام</div>
+    </div>
+    <p class="tip">إذا لم تسمع الصوت: ارفع صوت الجهاز وأوقف وضع الصامت (الزر الجانبي في الآيفون).</p>
+    <div style="margin:6px 0"><button class="big gsel" id="gBoy">👦 راشد</button> <button class="big gsel" id="gGirl">👧 زينة</button></div><button class="big snd" id="sndBig">🔊 الموسيقى: تشغيل</button><br><div id="acForm" style="display:none;margin:8px 0;text-align:center">
+<div style="font-size:14px;font-weight:700;margin-bottom:4px">أنشئ حسابك لحفظ تقدمك</div>
+<input id="acName" maxlength="40" autocomplete="name" placeholder="اسمك" style="width:90%;font:inherit;font-size:17px;padding:8px 10px;margin:3px 0;border-radius:12px;border:2px solid #d6b27a;text-align:center">
+<input id="acPhone" type="tel" inputmode="tel" maxlength="18" autocomplete="tel" placeholder="رقم الهاتف مثال 0501234567" style="width:90%;font:inherit;font-size:17px;padding:8px 10px;margin:3px 0;border-radius:12px;border:2px solid #d6b27a;text-align:center;direction:ltr">
+<label style="display:block;font-size:12px;margin:4px 0"><input type="checkbox" id="acOk"> أوافق على <a href="#" id="acPrivBtn" onclick="return false" style="color:#b0561a;text-decoration:underline">إشعار الخصوصية</a></label>
+<div id="acPriv" style="display:none;font-size:11.5px;line-height:1.5;background:#fff3d6;border-radius:10px;padding:8px;margin:4px 0;text-align:right">نجمع اسمك ورقم هاتفك فقط لإنشاء حسابك وحفظ تقدمك ولآلئك ومشترياتك على خادم اللعبة، ولفهم كيف تُستخدم اللعبة وتحسينها. لا نبيع بياناتك ولا نرسل لك رسائل. لطلب حذف بياناتك تواصل مع صاحب اللعبة.</div>
+<div id="acErr" style="color:#b3261e;font-size:13px;min-height:16px"></div></div>
+<div id="acWho" style="display:none;font-size:14px;margin:6px 0">👤 <b id="acNm"></b> · <a href="#" id="acOut" onclick="return false" style="color:#b0561a;text-decoration:underline;font-size:12px">تبديل الحساب</a></div>
+<button class="big" id="playBtn" style="margin-top:12px">ابدأ في درب الإمارات</button><br><button class="big" id="chBtn" style="margin-top:10px;font-size:19px;background:linear-gradient(#ffd25a,#e8a94e);color:#3a2703;box-shadow:0 6px 0 #a97b1f">🏆 تحدي الأسبوع: تحدي اللؤلؤ</button><div id="startVer" style="font-size:12px;opacity:.55;margin-top:8px">الإصدار v116</div>
+    <p class="tip" id="resume" style="margin-bottom:0"></p>
+  </div>
+</div>
+
+<div class="screen hidden" id="shop">
+  <div class="card">
+    <h2>🛖 دكان الخيمة</h2>
+    <div class="pill" style="margin-bottom:6px">لديك: 🦪 <span id="shopPearls">٠</span></div>
+    <div id="shopBody"></div>
+    <p class="tip">الأغراض للزينة فقط، وتشتريها باللآلئ التي جمعتها في اللعبة.</p>
+    <button class="big" style="font-size:20px;padding:8px 28px" id="shopClose">إغلاق</button>
+  </div>
+</div>
+<div class="screen hidden" id="pause">
+  <div class="card">
+    <h2>⏸️ إيقاف مؤقت</h2>
+    <a href="https://darb-champs.pages.dev/" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:10px;font-size:15px;font-weight:900;color:#3a2b10;background:linear-gradient(#f2c14e,#d9a83c);border:2px solid #b98d3f;border-radius:24px;padding:6px 18px;text-decoration:none">🏆 تحدي الأبطال الأسبوعي</a><br>
+    <button class="big" id="resumeBtn" style="font-size:22px">متابعة</button><br>
+    <button class="big" id="homeBtn" style="font-size:20px;margin-top:12px;background:linear-gradient(#f0932b,#c2571a);box-shadow:0 6px 0 #8a3a0c">القائمة الرئيسية</button><br>
+    <button class="big" id="roomBtn" style="font-size:18px;margin-top:12px;background:linear-gradient(#3a8fd9,#1f5fa8);box-shadow:0 6px 0 #123f73">🔗 غرفة الأصدقاء</button><br>
+    <details style="margin:8px 0;font-size:12px;text-align:right;direction:rtl;max-height:150px;overflow:auto"><summary style="cursor:pointer;font-weight:bold">🙏 الشكر والمصادر</summary><div style="line-height:1.7">🎶 راديو السيارة: مقاطع محلية مرخّصة<br>🎵 الموسيقى: «Bandari - Khaliji Drum and Nay Flute» من JuliusH (Pixabay)<br>🎧 مقاطع الراديو: OpenGameArt (CC0) و«(Cinematic) Arabian Princess» من Clement Panchout (CC BY 4.0)<br>🧍 الشخصيات: أجسام وتحريك من Mixamo، مع ملابس وتفاصيل وجه للعبة<br>🚙 السيارتان: White Luxury SUV وChampagne Gold SUV من Mint (CC0)<br>🏙️ مباني المدينة وتجهيزاتها: KayKit City Builder Bits من Kay Lousberg (CC0)<br>🐪 الجمل المتحرك: Camel One-Hump (MIT) من models.codelove.in<br>🐎 الحيوانات المتحركة: Ultimate Animated Animal Pack من Quaternius (CC0)<br>🔊 الأصوات من OpenGameArt: محرك السيارة، رغاء الجمل، الرياح، خطوات الرمل، رذاذ الماء (CC0)، ومحرك الطائرة «Airplane Prop Loop» من AntumDeluge/jakobthiesen (CC BY 3.0)<br>☁️ السماء من Poly Haven: Kloofendal 48d Partly Cloudy Pure Sky (CC0)<br>🏜️ خامة رمال الكثبان: Ground097 من ambientCG (CC0)<br>✈️ طائرة النقل: Military Transport Plane من tevy (CC0)<br>🐎 الحصان العربي: Arabian Horse من Grab3D (CC0)</div></details>
+    <button class="big snd" id="sndPause" style="font-size:18px;margin-top:12px">🔊 الصوت</button>
+  </div>
+</div>
+<div id="radio" style="display:none;position:fixed;top:150px;right:8px;left:auto;z-index:30;background:rgba(24,18,10,.85);border-radius:16px;padding:6px 12px;align-items:center;gap:10px;direction:rtl;color:#fff;font-size:14px;max-width:46vw;box-shadow:0 4px 14px rgba(0,0,0,.35)">
+  <button id="radioPrev" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">⏮</button>
+  <span id="radioTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vw">📻 راديو الإمارات</span>
+  <button id="radioNext" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">⏭</button>
+  <input id="radioVol" type="range" min="0" max="100" value="60" style="width:64px;accent-color:#e8a33d">
+  <button id="radioPlay" style="display:none;background:#e8a33d;border:none;border-radius:10px;color:#201505;font-size:14px;padding:4px 10px;cursor:pointer">▶️ تشغيل</button>
+</div>
+<div class="screen hidden" id="room">
+  <div class="card">
+    <h2>🔗 غرفة الأصدقاء</h2>
+    <p class="sub">الغرفة الحالية: <b id="roomCode" style="font-size:24px;letter-spacing:3px"></b></p>
+    <button class="big" id="roomNew" style="font-size:18px">➕ أنشئ غرفة جديدة</button>
+    <div id="roomShare" style="margin:10px 0;display:none">
+      <button class="big" id="roomWa" style="font-size:18px;background:linear-gradient(#25d366,#128c7e);box-shadow:0 5px 0 #0b5e53">أرسل لصاحبك عبر واتساب</button><br>
+      <button class="big" id="roomCopy" style="font-size:16px;margin-top:8px">نسخ / مشاركة الرابط</button>
+    </div>
+    <p class="tip">عندك رمز من صاحبك؟ اكتبه هنا:</p>
+    <input id="roomIn" maxlength="8" autocapitalize="characters" autocomplete="off" style="font:inherit;font-size:22px;text-align:center;padding:8px;border-radius:12px;border:3px solid #8a5a1c;width:140px;direction:ltr;text-transform:uppercase">
+    <button class="big" id="roomJoin" style="font-size:18px;margin-right:6px">ادخل</button><br>
+    <button class="big" id="roomPublic" style="font-size:15px;margin-top:10px;background:linear-gradient(#8a8a8a,#5a5a5a);box-shadow:0 5px 0 #333">العودة للقرية العامة</button>
+    <button class="big" id="roomClose" style="font-size:18px;margin-top:10px">إغلاق</button>
+    <p class="tip">الرمز أحرف وأرقام فقط، ولا يوجد دردشة حرة في اللعبة.</p>
+  </div>
+</div>
+<script src="./i18n.js?v=97"></script>
+<script type="module" src="./game.js?v=670e7a34154b"></script>
+<script>
+(function(){var V=78;
+fetch('./version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+if(d.v!==V){var b=document.createElement('div');b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl';
+b.innerHTML='يوجد إصدار جديد (v'+d.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>';
+document.body.appendChild(b);}}).catch(function(){});
+})();
+</script>
+</body>
+</html>
