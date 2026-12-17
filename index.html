@@ -99,6 +99,9 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 #moreBtn{font-family:inherit;font-size:17px;font-weight:800;color:#7a4a12;background:none;border:2px solid #d6b27a;border-radius:24px;padding:8px 26px;margin-top:12px;cursor:pointer}
 #moreWrap{display:none;margin-top:8px}
 #moreWrap.open{display:block}
+.langToggle{display:flex;justify-content:center;gap:0;margin:0 auto 12px;width:fit-content;background:#f3dba4;border:2px solid #d6b27a;border-radius:999px;padding:3px;direction:ltr}
+.langToggle button{font-family:inherit;font-size:17px;font-weight:900;border:0;border-radius:999px;padding:8px 22px;cursor:pointer;background:transparent;color:#7a4a12;min-width:104px}
+.langToggle button.active{background:linear-gradient(#35b86b,#1e8f50);color:#fff;box-shadow:0 3px 0 #146a3a}
 </style>
 <style>@media (max-width:700px){#obj{display:none!important}#qp{top:calc(max(8px,env(safe-area-inset-top)) + 56px)!important;font-size:11px!important;max-width:58%!important;padding:3px 8px!important}#toast{top:calc(max(8px,env(safe-area-inset-top)) + 196px)!important;font-size:22px!important}#bang{top:auto!important;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 216px)!important;left:32%!important}#mbanner{top:30%!important;max-width:88vw!important}#mbanner div:last-child{font-size:18px!important}#arrowWrap{top:calc(max(8px,env(safe-area-inset-top)) + 250px)!important;left:12px!important;transform:none!important}}</style>
 </head>
@@ -129,6 +132,7 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 
 <div class="screen" id="start">
   <div class="card">
+    <div class="langToggle" role="group" aria-label="Language / اللغة"><button type="button" id="langAr">العربية</button><button type="button" id="langEn">English</button></div>
     <h1>درب الإمارات</h1>
     <p class="sub">استكشف قرية الكثبان، اجمع اللآلئ، وجد الصقر الذهبي!</p>
     <div style="margin:6px 0"><button class="big gsel" id="gBoy">👦 راشد</button> <button class="big gsel" id="gGirl">👧 زينة</button></div>
@@ -212,9 +216,16 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 (function(){var b=document.getElementById('moreBtn'),w=document.getElementById('moreWrap');
 function set(open){w.classList.toggle('open',open);b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'أقل ▴':'المزيد ▾';}
 b.addEventListener('click',function(){set(!w.classList.contains('open'));});
-window.__openMore=function(){set(true);};})();
+window.__openMore=function(){set(true);};
+document.addEventListener('DOMContentLoaded',function(){var cur=window.LANG==='en'?'en':'ar';
+var ar=document.getElementById('langAr'),en=document.getElementById('langEn');
+ar.classList.toggle('active',cur==='ar');en.classList.toggle('active',cur==='en');
+ar.setAttribute('aria-pressed',cur==='ar');en.setAttribute('aria-pressed',cur==='en');
+function go(l){if(l!==cur){if(window.setLang)window.setLang(l);else{try{localStorage.setItem('lang',l)}catch(e){}location.reload();}}}
+ar.addEventListener('click',function(e){e.stopPropagation();go('ar')});
+en.addEventListener('click',function(e){e.stopPropagation();go('en')});});})();
 </script>
-<script src="./i18n.js?v=97"></script>
+<script src="./i18n.js?v=98"></script>
 <script type="module" src="./game.js?v=670e7a34154b"></script>
 <script>
 (function(){var V=78;
