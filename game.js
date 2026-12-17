@@ -37,7 +37,7 @@ const bloomPass = new UnrealBloomPass(new THREE.Vector2(Math.floor(innerWidth / 
 composer.addPass(bloomPass);
 composer.addPass(new OutputPass());
 { // colour grade: richer saturation, gentle contrast, warm highlights / cool shadows, soft vignette
-  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: .91 }, con: { value: 1.035 }, vig: { value: .07 } },
+  const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, sat: { value: 1.12 }, con: { value: 1.06 }, vig: { value: .07 } },
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'uniform sampler2D tDiffuse;uniform float sat,con,vig;varying vec2 vUv;void main(){vec4 t=texture2D(tDiffuse,vUv);vec3 c=t.rgb;float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5;c+=vec3(.0)*smoothstep(.45,1.,l);c+=vec3(.0)*(1.-smoothstep(0.,.35,l));float d=distance(vUv,vec2(.5));c*=1.-vig*smoothstep(.45,.95,d);gl_FragColor=vec4(clamp(c,0.,1.),t.a);}' });
   composer.addPass(grade);
