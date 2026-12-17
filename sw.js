@@ -1,5 +1,5 @@
 /* Desert Run AE cache: big game files cached after first visit for fast entry */
-const CACHE = "desert-run-v2";
+const CACHE = "desert-run-v3";
 self.addEventListener("install", e => { self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));

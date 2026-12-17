@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://desertrunae.github.io/desert-run-ae/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"درب الإمارات","alternateName":"Desert Run AE","url":"https://desertrunae.github.io/desert-run-ae/","image":"https://desertrunae.github.io/desert-run-ae/og-image.jpg","description":"لعبة إماراتية كاملة في المتصفح عبر الإمارات السبع وتراثها، مع تحديات ولعب جماعي.","inLanguage":["ar","en"],"genre":["Adventure"],"gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}</script>
 <link rel="preconnect" href="https://darb-api.ashraf-ismailco.workers.dev" crossorigin>
-<link rel="modulepreload" href="./game.js?v=protected2">
+<link rel="modulepreload" href="./game.js?v=protected3">
 <link rel="modulepreload" href="./hero.js?v=protected1">
 <link rel="modulepreload" href="./three.module.min.js">
 <link rel="modulepreload" href="./gltf.js">
@@ -255,7 +255,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 })();
 </script>
 <script src="./i18n.js?v=protected1"></script>
-<script type="module" src="./game.js?v=protected2"></script>
+<script type="module" src="./game.js?v=protected3"></script>
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
 fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(78!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
 </script>
