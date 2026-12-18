@@ -23,13 +23,13 @@
 <meta name="twitter:image" content="https://desertrunae.github.io/desert-run-ae/og-image.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"درب الإمارات","alternateName":"Desert Run AE","url":"https://desertrunae.github.io/desert-run-ae/","image":"https://desertrunae.github.io/desert-run-ae/og-image.jpg","description":"لعبة إماراتية كاملة في المتصفح عبر الإمارات السبع وتراثها، مع تحديات ولعب جماعي.","inLanguage":["ar","en"],"genre":["Adventure"],"gamePlatform":"Web browser","applicationCategory":"Game","offers":{"@type":"Offer","price":"0","priceCurrency":"AED"}}</script>
 <link rel="preconnect" href="https://darb-api.ashraf-ismailco.workers.dev" crossorigin>
-<link rel="modulepreload" href="./game.js?v=protected4">
-<link rel="modulepreload" href="./hero.js?v=a2331e8f5865">
+<link rel="modulepreload" href="./game.js">
+<link rel="modulepreload" href="./hero.js">
 <link rel="modulepreload" href="./three.module.min.js">
 <link rel="modulepreload" href="./gltf.js">
-<link rel="modulepreload" href="./terrain-data.js?v=fe4ce969b712">
-<link rel="modulepreload" href="./people.js?v=cbe04cf4556c">
-<link rel="preload" as="script" href="./i18n.js?v=protected1">
+<link rel="modulepreload" href="./terrain-data.js">
+<link rel="modulepreload" href="./people.js">
+<link rel="preload" as="script" href="./i18n.js">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#e8b86a;font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;touch-action:none;overscroll-behavior:none;color:#4a2b10}
@@ -230,6 +230,14 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
 !function(){var e=document.getElementById("moreBtn"),t=document.getElementById("moreWrap");function n(n){t.classList.toggle("open",n),e.setAttribute("aria-expanded",n?"true":"false"),e.textContent=n?"أقل ▴":"المزيد ▾"}e.addEventListener("click",function(){n(!t.classList.contains("open"))}),window.__openMore=function(){n(!0)},document.addEventListener("DOMContentLoaded",function(){var e="en"===window.LANG?"en":"ar",t=document.getElementById("langAr"),n=document.getElementById("langEn");function a(t){if(t!==e)if(window.setLang)window.setLang(t);else{try{localStorage.setItem("lang",t)}catch(e){}location.reload()}}t.classList.toggle("active","ar"===e),n.classList.toggle("active","en"===e),t.setAttribute("aria-pressed","ar"===e),n.setAttribute("aria-pressed","en"===e),t.addEventListener("click",function(e){e.stopPropagation(),a("ar")}),n.addEventListener("click",function(e){e.stopPropagation(),a("en")})})}();
 </script>
+<script>/* Instant character feedback before game module loads */
+(function(){function pick(g){try{var v=JSON.parse(localStorage.getItem("dune3d_v1")||"{}");v.gender=g;localStorage.setItem("dune3d_v1",JSON.stringify(v));}catch(e){}
+var b=document.getElementById("gBoy"),f=document.getElementById("gGirl");if(b)b.classList.toggle("sel",g!=="girl");if(f)f.classList.toggle("sel",g==="girl");}
+var b=document.getElementById("gBoy"),f=document.getElementById("gGirl");
+if(b)b.addEventListener("click",function(){pick("boy")});if(f)f.addEventListener("click",function(){pick("girl")});
+try{var v=JSON.parse(localStorage.getItem("dune3d_v1")||"{}");pick(v.gender==="girl"?"girl":"boy");}catch(e){pick("boy");}
+})();
+</script>
 <script>/* Play loading guard: one click is enough */
 (function(){
 var btn=document.getElementById("playBtn"),wrap=document.getElementById("loadWrap"),fill=document.getElementById("loadFill"),txt=document.getElementById("loadTxt");
@@ -238,10 +246,10 @@ wrap.style.display="block";
 var iv=setInterval(function(){
  var sec=(Date.now()-t0)/1000;
  fill.style.width=Math.min(92,8+sec*7)+"%";
- if(sec>6)txt.textContent="ما زلنا نجهّز عالم الإمارات… لا تضغط مرة ثانية، سنبدأ تلقائياً 🏜️";
+ if(sec>45&&!ready){txt.textContent="تأخر التحميل… اضغط لإعادة المحاولة 🔄";btn.textContent="🔄 إعادة المحاولة";btn.classList.remove("loading");btn.onclick=function(){location.reload()};}else if(sec>6)txt.textContent="ما زلنا نجهّز عالم الإمارات… لا تضغط مرة ثانية، سنبدأ تلقائياً 🏜️";
  if(window.__g){ready=true;clearInterval(iv);fill.style.width="100%";
   btn=document.getElementById("playBtn")||btn;
-  btn.classList.remove("loading");btn.removeAttribute("aria-busy");
+  btn.classList.remove("loading");btn.removeAttribute("aria-busy");btn.onclick=null;
   if(!pending){btn.textContent=orig;txt.textContent="جاهز! اضغط العب الآن ▶";setTimeout(function(){wrap.style.display="none"},2500);}
   else{txt.textContent="جاهز! نبدأ الآن… 🚀";setTimeout(function(){wrap.style.display="none";btn.click();},150);}
  }
@@ -254,8 +262,8 @@ btn.addEventListener("click",function(e){
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
 })();
 </script>
-<script src="./i18n.js?v=protected1"></script>
-<script type="module" src="./game.js?v=protected4"></script>
+<script src="./i18n.js"></script>
+<script type="module" src="./game.js"></script>
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
 fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(78!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
 </script>
