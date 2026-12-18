@@ -30,14 +30,13 @@
 <link rel="modulepreload" href="./terrain-data.js">
 <link rel="modulepreload" href="./people.js">
 <link rel="preload" as="script" href="./i18n.js">
-<link rel="preload" as="fetch" crossorigin href="./models/boy.bin">
-<link rel="preload" as="fetch" crossorigin href="./models/idle.bin">
-<link rel="preload" as="fetch" crossorigin href="./models/walk.bin">
-<link rel="preload" as="fetch" crossorigin href="./models/run.bin">
-<link rel="preload" as="fetch" crossorigin href="./models/talk.bin">
-<link rel="preload" as="fetch" crossorigin href="./people-head-boy.bin">
-<link rel="preload" as="fetch" crossorigin href="./mint/transport.glb">
-<script>try{var _v=JSON.parse(localStorage.getItem("dune3d_v1")||"{}");if(_v.gender==="girl"){var _l=document.createElement("link");_l.rel="preload";_l.as="fetch";_l.crossOrigin="anonymous";_l.href="./models/girl.bin";document.head.appendChild(_l);}}catch(e){}</script>
+<link rel="preload" as="fetch" href="./models/idle.bin">
+<link rel="preload" as="fetch" href="./models/walk.bin">
+<link rel="preload" as="fetch" href="./models/run.bin">
+<link rel="preload" as="fetch" href="./models/talk.bin">
+<link rel="preload" as="fetch" href="./people-head-boy.bin">
+<link rel="preload" as="fetch" href="./mint/transport.glb">
+<script>try{var _v=JSON.parse(localStorage.getItem("dune3d_v1")||"{}");var _l=document.createElement("link");_l.rel="preload";_l.as="fetch";_l.href=_v.gender==="girl"?"./models/girl.bin":"./models/boy.bin";document.head.appendChild(_l);}catch(e){}</script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 html,body{margin:0;height:100%;overflow:hidden;background:#e8b86a;font-family:Tahoma,"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;touch-action:none;overscroll-behavior:none;color:#4a2b10}
@@ -85,7 +84,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #phr.hidden{display:none}
 #phr button{font:inherit;font-weight:800;font-size:16px;padding:9px 6px;border-radius:14px;border:3px solid #8a5a1c;background:#fff6dd;color:#3a2410}
 .gsel{font-size:20px;padding:8px 22px;background:linear-gradient(#8a8a8a,#5a5a5a);box-shadow:0 5px 0 #333;margin:0 4px}.gsel.sel{background:linear-gradient(#2fa66a,#1a7a48);box-shadow:0 5px 0 #0f5030}
-canvas#c{filter:saturate(1.08) contrast(1.01)}
+
 #stick{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.7);display:none}
 #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 3px 0 rgba(0,0,0,.2)}
 .screen{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at 50% 40%,rgba(255,236,190,.35),rgba(110,45,10,.6))}
@@ -256,9 +255,9 @@ var iv=setInterval(function(){
  fill.style.width=Math.min(92,8+sec*7)+"%";
  if(sec>45&&!ready){txt.textContent="تأخر التحميل… اضغط لإعادة المحاولة 🔄";btn.textContent="🔄 إعادة المحاولة";btn.classList.remove("loading");btn.onclick=function(){location.reload()};}else if(sec>6)txt.textContent="ما زلنا نجهّز عالم الإمارات… لا تضغط مرة ثانية، سنبدأ تلقائياً 🏜️";
  var _sel="boy";try{_sel=JSON.parse(localStorage.getItem("dune3d_v1")||"{}").gender==="girl"?"girl":"boy";}catch(e){}
- var _heroOk=window.__g&&window.__g.hero&&window.__g.heroKey===_sel;
+ var _heroOk=window.__g&&window.__g.hero&&window.__g.hero.root&&window.__g.heroKey===_sel;
  var _planeOk=window.__g&&window.__g.planeG&&window.__g.planeG.userData&&window.__g.planeG.userData.glb;
- if(window.__g&&((_heroOk&&_planeOk)||sec>25)){ready=true;clearInterval(iv);fill.style.width="100%";
+ if(window.__g&&_heroOk&&_planeOk){ready=true;clearInterval(iv);fill.style.width="100%";
   btn=document.getElementById("playBtn")||btn;
   btn.classList.remove("loading");btn.removeAttribute("aria-busy");btn.onclick=null;
   if(!pending){btn.textContent=orig;txt.textContent="جاهز! اضغط العب الآن ▶";setTimeout(function(){wrap.style.display="none"},2500);}
@@ -270,13 +269,13 @@ btn.addEventListener("click",function(e){
  e.preventDefault();e.stopImmediatePropagation();
  if(!pending){pending=true;btn.textContent="⏳ لحظة… سنبدأ تلقائياً";txt.textContent="تمام! ضغطة واحدة تكفي — نجهّز اللعبة ونبدأ بك تلقائياً 🚀";}
 },true);
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(){});});}
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(function(){});});}
 })();
 </script>
 <script src="./i18n.js"></script>
 <script type="module" src="./game.js"></script>
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
-fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(79!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
+fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(81!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
 </script>
 </body>
 </html>
