@@ -143,7 +143,7 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
   <div id="arrowWrap" style="display:none"><span id="arrow">➤</span><span id="dist"></span></div>
   <div id="toast"></div>
   <div id="spd"></div>
-  <div id="ver" style="position:fixed;left:8px;bottom:6px;font-size:11px;color:#fff;opacity:.65;text-shadow:0 1px 2px #000;direction:ltr">v116</div>
+  <div id="ver" style="position:fixed;left:8px;bottom:6px;font-size:11px;color:#fff;opacity:.65;text-shadow:0 1px 2px #000;direction:ltr">v82</div>
   <div id="stick"><div id="knob"></div></div>
   <button class="btn" id="jump">قفز</button>
   <button class="btn" id="carBtn">🚙 اركب</button>
@@ -183,7 +183,7 @@ button.small{font-family:inherit;font-size:16px;font-weight:800;border:0;border-
 <div id="acErr" style="color:#b3261e;font-size:13px;min-height:16px"></div></div>
     <div id="acWho" style="display:none;font-size:14px;margin:6px 0">👤 <b id="acNm"></b> · <a href="#" id="acOut" onclick="return false" style="color:#b0561a;text-decoration:underline;font-size:12px">تبديل الحساب</a></div>
     <br><button class="big" id="chBtn" style="margin-top:10px;font-size:19px;background:linear-gradient(#ffd25a,#e8a94e);color:#3a2703;box-shadow:0 6px 0 #a97b1f">🏆 تحدي الأسبوع: تحدي اللؤلؤ</button>
-    <div id="startVer" style="font-size:12px;opacity:.55;margin-top:8px">الإصدار v116</div>
+    <div id="startVer" style="font-size:12px;opacity:.55;margin-top:8px">الإصدار v82</div>
     <p class="tip" id="resume" style="margin-bottom:0"></p>
     <div style="margin-top:10px"><a href="./privacy.html" target="_blank" rel="noopener" style="color:#b0561a;font-weight:700;text-decoration:underline">🔒 سياسة الخصوصية | Privacy Policy</a></div>
     </div>
@@ -275,7 +275,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 <script src="./i18n.js"></script>
 <script type="module" src="./game.js"></script>
 <script>/* © Desert Run AE. All rights reserved. Unauthorized copying prohibited. */
-fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(81!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
+fetch("./version.json?x="+Date.now(),{cache:"no-store"}).then(function(n){return n.json()}).then(function(n){if(82!==n.v){var t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;right:0;z-index:9999;background:#c62828;color:#fff;padding:12px;text-align:center;font-size:15px;direction:rtl",t.innerHTML="يوجد إصدار جديد (v"+n.v+') — جهازك يعرض نسخة قديمة. <button style="font-size:15px;padding:4px 14px;border-radius:8px;border:0" onclick="location.href=location.pathname+\'?r=\'+Date.now()">تحديث الآن</button>',document.body.appendChild(t)}}).catch(function(){});
 </script>
 </body>
 </html>
